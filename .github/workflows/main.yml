@@ -3,6 +3,7 @@ on: [push]
 jobs:
   build_vue:
     runs-on: ubuntu-latest
+    using: 'node24'
     name: Build Vue
     steps:
     - uses: actions/checkout@v2
