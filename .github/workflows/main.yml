@@ -3,13 +3,12 @@ on: [push]
 jobs:
   build_vue:
     runs-on: ubuntu-latest
-    using: 'node24'
     name: Build Vue
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
     - id: Build-Vue
       uses: xRealNeon/VuePagesAction@1.0.1
       with:
         username: 'vladissluvvv'
-        reponame: 'proktik 5'
+        reponame: 'proktika-5'
         token: ${{ secrets.GITHUB_TOKEN }} 
