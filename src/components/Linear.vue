@@ -14,7 +14,8 @@ function solve() {
   }
 
   if (a.value === 0) {
-    result.value = 'Ошибка: a не может быть 0';
+    result.value = 'x = 0';
+    console.log('результат', result.value);
     return;
   }
 

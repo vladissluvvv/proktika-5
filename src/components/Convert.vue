@@ -6,7 +6,7 @@ const from = ref('');
 const to = ref('');
 const result = ref('');
 
-const digits = '0123456789ABCDEF';
+const digits = '0123456789';
 
 function convert() {
   console.log('convert', num.value, from.value, to.value);
@@ -40,7 +40,7 @@ function convert() {
   let value = 0;
 
   for (let i = 0; i < s.length; i++) {
-    const ch = s[i].toUpperCase();
+    const ch = s[i];
     const d = digits.indexOf(ch);
 
     if (d < 0 || d >= F) {
@@ -91,12 +91,6 @@ function convert() {
       <option value="8">8</option>
       <option value="9">9</option>
       <option value="10">10</option>
-      <option value="11">11</option>
-      <option value="12">12</option>
-      <option value="13">13</option>
-      <option value="14">14</option>
-      <option value="15">15</option>
-      <option value="16">16</option>
     </select>
 
     <label>В систему:</label>
@@ -111,12 +105,6 @@ function convert() {
       <option value="8">8</option>
       <option value="9">9</option>
       <option value="10">10</option>
-      <option value="11">11</option>
-      <option value="12">12</option>
-      <option value="13">13</option>
-      <option value="14">14</option>
-      <option value="15">15</option>
-      <option value="16">16</option>
     </select>
 
     <button @click="convert">Перевести</button>
