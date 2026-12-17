@@ -1,3 +1,3 @@
 module.exports = {
-    publicPath: '/proktika 5/'
+    publicPath: '/proktika-5/'
 }
