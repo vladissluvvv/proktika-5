@@ -9,6 +9,8 @@ const result = ref('');
 const digits = '0123456789ABCDEF';
 
 function convert() {
+  console.log('convert', num.value, from.value, to.value);
+
   if (num.value === '') {
     result.value = 'Ошибка: введите число';
     return;
@@ -19,8 +21,8 @@ function convert() {
     return;
   }
 
-  const F = Number(from.value);
-  const T = Number(to.value);
+  const F = from.value;
+  const T = to.value;
 
   let s = num.value;
   let minus = false;
@@ -66,6 +68,7 @@ function convert() {
   }
 
   result.value = out;
+  console.log('результат', result.value);
 }
 </script>
 
@@ -77,7 +80,7 @@ function convert() {
     <input type="text" v-model="num" />
 
     <label>Из системы:</label>
-    <select v-model="from">
+    <select v-model.number="from">
       <option value="" disabled>Выберите</option>
       <option value="2">2</option>
       <option value="3">3</option>
@@ -97,7 +100,7 @@ function convert() {
     </select>
 
     <label>В систему:</label>
-    <select v-model="to">
+    <select v-model.number="to">
       <option value="" disabled>Выберите</option>
       <option value="2">2</option>
       <option value="3">3</option>

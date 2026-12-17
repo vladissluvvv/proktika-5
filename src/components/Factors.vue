@@ -5,24 +5,24 @@ const num = ref('');
 const result = ref('');
 
 function factorize() {
-  const n = Number(num.value);
+  console.log('factorize', num.value);
 
   if (num.value === '') {
     result.value = 'Ошибка: введите число';
     return;
   }
 
-  if (!Number.isInteger(n)) {
-    result.value = 'Ошибка: нужно целое число';
-    return;
-  }
-
-  if (n <= 0) {
+  if (num.value <= 0) {
     result.value = 'Ошибка: число должно быть больше 0';
     return;
   }
 
-  let x = n;
+  if (num.value % 1 !== 0) {
+    result.value = 'Ошибка: нужно целое число';
+    return;
+  }
+
+  let x = num.value;
   let factors = [];
 
   for (let i = 2; i <= x; i++) {
@@ -32,7 +32,8 @@ function factorize() {
     }
   }
 
-  result.value = n + ' = ' + factors.join(' × ');
+  result.value = num.value + ' = ' + factors.join(' × ');
+  console.log('результат', result.value);
 }
 </script>
 
@@ -41,7 +42,7 @@ function factorize() {
     <h2>Разложение на множители</h2>
 
     <label>Число:</label>
-    <input type="text" v-model="num" />
+    <input type="text" v-model.number="num" />
 
     <button @click="factorize">Разложить</button>
 
